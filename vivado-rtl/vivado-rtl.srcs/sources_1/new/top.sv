@@ -2,5 +2,10 @@
 
 import shared_pkg::*;
 
-module top;
+module top
+
+(
+    input logic clock,
+    input logic reset
+);
 endmodule

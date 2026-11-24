@@ -7,10 +7,4 @@ package shared_pkg;
         MUL = 4'b0011
     } opcode_t;
 
-    typedef struct { 
-        opcode_t    opcode;
-        logic [7:0] num1;
-        logic [7:0] num2;
-    } instr_t;
-
 endpackage

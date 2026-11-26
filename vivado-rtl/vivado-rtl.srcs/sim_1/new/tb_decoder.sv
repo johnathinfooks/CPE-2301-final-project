@@ -10,8 +10,6 @@ logic clock = 0;
 always #10 clock = ~clock;
 logic reset = 0;
 
-// -----------------------------------------------------------------------------
-
 logic        tb_enable;
 logic [31:0] tb_instruction_in;
 logic [7:0]  tb_operand_a;

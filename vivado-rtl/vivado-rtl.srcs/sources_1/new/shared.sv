@@ -4,6 +4,7 @@ package shared_pkg;
     localparam int unsigned OPERAND_W = 8;
     localparam int unsigned INSTRUCTION_W = 32;
     localparam int unsigned MEMORY_DEPTH = 8;
+    localparam int unsigned CLOCK_PERIOD = 10; // 10 ns
 
     typedef enum logic [3:0] {
         NUL = 4'b0000,

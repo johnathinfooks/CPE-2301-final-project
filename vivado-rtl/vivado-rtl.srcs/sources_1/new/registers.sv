@@ -26,7 +26,7 @@ always_ff @(posedge clock) begin
 
     if (reset) begin
     
-        for (int i = 0; i < 3; i++) begin
+        for (int i = 0; i < MEMORY_DEPTH; i++) begin
             operand_a_reg[i] <= '0;
             operand_b_reg[i] <= '0;
             result_reg[i]    <= '0;

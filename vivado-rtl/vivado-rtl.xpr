@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Product Version: Vivado v2026.1 (64-bit)                              -->
+<!-- Product Version: Vivado v2026.2 (64-bit)                              -->
 <!--                                                                         -->
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.                   -->
 <!-- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.   -->
 
-<Project Product="Vivado" Version="7" Minor="72" Path="C:/Users/jfook/cpe-2301-final-project/vivado-rtl/vivado-rtl.xpr">
+<Project Product="Vivado" Version="7" Minor="73" Path="C:/Users/giaga/CPE-2301/CPE-2301-final-project/vivado-rtl/vivado-rtl.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="281bc87fdba14ead9920f1b5d82fb315"/>
@@ -29,20 +29,20 @@
     <Option Name="SimulatorGccInstallDirVCS" Val=""/>
     <Option Name="SimulatorGccInstallDirRiviera" Val=""/>
     <Option Name="SimulatorGccInstallDirActiveHdl" Val=""/>
-    <Option Name="SimulatorVersionXsim" Val="2025.2"/>
-    <Option Name="SimulatorVersionModelSim" Val="2025.2"/>
-    <Option Name="SimulatorVersionQuesta" Val="2025.2"/>
+    <Option Name="SimulatorVersionXsim" Val="2026.2"/>
+    <Option Name="SimulatorVersionModelSim" Val="2026.2"/>
+    <Option Name="SimulatorVersionQuesta" Val="2026.2"/>
     <Option Name="SimulatorVersionXcelium" Val="25.03.002"/>
     <Option Name="SimulatorVersionVCS" Val="X-2025.06"/>
-    <Option Name="SimulatorVersionRiviera" Val="2024.10"/>
-    <Option Name="SimulatorVersionActiveHdl" Val="15.0"/>
-    <Option Name="SimulatorGccVersionXsim" Val="9.3.0"/>
-    <Option Name="SimulatorGccVersionModelSim" Val="7.4.0"/>
-    <Option Name="SimulatorGccVersionQuesta" Val="7.4.0"/>
+    <Option Name="SimulatorVersionRiviera" Val="2026.04"/>
+    <Option Name="SimulatorVersionActiveHdl" Val="17.0"/>
+    <Option Name="SimulatorGccVersionXsim" Val="12.2.0"/>
+    <Option Name="SimulatorGccVersionModelSim" Val="13.4.0"/>
+    <Option Name="SimulatorGccVersionQuesta" Val="13.4.0"/>
     <Option Name="SimulatorGccVersionXcelium" Val="9.3.0"/>
     <Option Name="SimulatorGccVersionVCS" Val="9.2.0"/>
-    <Option Name="SimulatorGccVersionRiviera" Val="9.3.0"/>
-    <Option Name="SimulatorGccVersionActiveHdl" Val="9.3.0"/>
+    <Option Name="SimulatorGccVersionRiviera" Val="14.2.0"/>
+    <Option Name="SimulatorGccVersionActiveHdl" Val="14.2.0"/>
     <Option Name="BoardPart" Val=""/>
     <Option Name="ActiveSimSet" Val="sim_1"/>
     <Option Name="DefaultLib" Val="xil_defaultlib"/>
@@ -53,6 +53,7 @@
     <Option Name="IPCachePermission" Val="write"/>
     <Option Name="EnableCoreContainer" Val="FALSE"/>
     <Option Name="EnableResourceEstimation" Val="FALSE"/>
+    <Option Name="LogicalNocTop" Val="TRUE"/>
     <Option Name="SimCompileState" Val="TRUE"/>
     <Option Name="CreateRefXciForCoreContainers" Val="FALSE"/>
     <Option Name="IPUserFilesDir" Val="$PIPUSERFILESDIR"/>
@@ -176,6 +177,7 @@
         <Option Name="CosimOutDir" Val=""/>
         <Option Name="CosimXsa" Val=""/>
         <Option Name="CosimAIKernel" Val=""/>
+        <Option Name="CosimBootConfig" Val=""/>
         <Option Name="LogicalNoCTop" Val=""/>
         <Option Name="LogicalNoCTopLib" Val=""/>
         <Option Name="Dmv" Val=""/>

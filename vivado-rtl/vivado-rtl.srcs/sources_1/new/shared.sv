@@ -13,11 +13,14 @@ package shared_pkg;
         MUL = 4'b0011
     } opcode_t;
     
-    typedef enum logic [1:0] {
-        IDLE    = 2'b00,
-        FETCH   = 2'b01,
-        DECODE  = 2'b10,
-        EXECUTE = 2'b11
+    typedef enum logic [2:0] {
+        IDLE,
+        DECODE,
+        STORE_OPERANDS,
+        STORE_OPERATOR,
+        EXECUTE,
+        STORE_RESULT,
+        PUSH_BACK
     } top_state_t;
 
 endpackage

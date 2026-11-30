@@ -26,6 +26,10 @@ logic [OPERAND_W-1:0] top_result_reg    [0:MEMORY_DEPTH-1];
 opcode_t              top_operator_reg  [0:MEMORY_DEPTH-1]; 
 
 logic decoder_enable;
+logic operand_enable;
+logic result_enable;
+logic operator_enable;
+
 decoder decoder (
     .clock(clock),
     .reset(reset),
@@ -36,9 +40,6 @@ decoder decoder (
     .opcode_out(top_opcode)
 );
 
-logic operand_enable;
-logic result_enable;
-logic operator_enable;
 registers registers (
     .clock(clock),
     .reset(reset),
@@ -58,25 +59,31 @@ registers registers (
     .operator_reg(top_operator_reg)
 );
 
+ripple_carry_adder_8b rc_adder (
+    .a(top_operand_a_reg[0]),
+    .b(top_operand_b_reg[0]),
+    .c_in(),
+    .sum(top_result_reg[0]),
+    .c_out()
+);
+
 // -----------------------------------------------------------------------------
 
 
-// Selection
 
-always_comb begin
-    case (top_operator_reg[0])
-        ADD: begin
-        end
-        
-        default: begin
-            top_result = '0;
-        end
-    endcase
-end
+// @todo: need to add enable to allow specific arithmetic; aka put enable on adder
+// this is because we need to allow addition when it gets to the addition part
+
+// @todo (Gia): registers needs a "push_back" for shifting every register back
+// should be just pattern matching with what is there but for all registers
 
 
-// state machine for control
-top_state_t top_state = IDLE;
+top_state_t top_state;
+
+assign decoder_enable  = (top_state == DECODE);
+assign operand_enable  = (top_state == STORE_OPERAND);
+assign operator_enable = (top_state == STORE_OPERATOR);
+assign result_enable   = (top_state == STORE_RESULT);
 
 always_ff @(posedge clock) begin
  
@@ -84,26 +91,41 @@ always_ff @(posedge clock) begin
     case (top_state)
     
         IDLE: begin
-            decoder_enable <= 1'b0;
-            if (instruction_in != '0) begin
-                top_state <= FETCH;
+            if (instruction_in != 32'b0) begin
+                top_state <= DECODE;
             end
-            else begin
-                top_state <= IDLE;
-            end
-        end
-        
-        FETCH: begin
-            top_state <= DECODE;
         end
         
         DECODE: begin
-            decoder_enable <= 1'b1;
-            top_state <= EXECUTE;
+            top_state <= STORE_OPERANDS;
+        end
+        
+        STORE_OPERANDS: begin
+            top_state <= STORE_OPERATOR;
         end
         
         EXECUTE: begin
-            decoder_enable <= 1'b0;
+            case (top_operator_reg[0])
+                NUL: begin
+                    top_state <= IDLE;
+                end
+                ADD: begin
+                    // add enable
+                end
+                SUB: begin
+                    // subtract enable
+                end
+                MUL: begin
+                    // multiplication enable
+                end
+            endcase
+        end
+        
+        PUSH_BACK: begin
+            top_state <= IDLE;
+        end
+        
+        default: begin
             top_state <= IDLE;
         end
     

@@ -2,7 +2,7 @@ package shared_pkg;
 
     localparam int unsigned OPCODE_W = 4;
     localparam int unsigned OPERAND_W = 8;
-    localparam int unsigned INSTRUCTION_W = 32;
+    localparam int unsigned INSTRUCTION_W = 20;
     localparam int unsigned MEMORY_DEPTH = 8;
     localparam int unsigned CLOCK_PERIOD = 10; // 10 ns
 

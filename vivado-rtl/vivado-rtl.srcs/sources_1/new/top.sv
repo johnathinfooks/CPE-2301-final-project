@@ -19,9 +19,11 @@ logic [OPERAND_W-1:0] top_operand_a;
 logic [OPERAND_W-1:0] top_operand_b;
 opcode_t              top_opcode;
 logic [OPERAND_W-1:0] top_result;
+
 logic [OPERAND_W-1:0] top_operand_a_reg [0:MEMORY_DEPTH-1];
 logic [OPERAND_W-1:0] top_operand_b_reg [0:MEMORY_DEPTH-1];
 logic [OPERAND_W-1:0] top_result_reg    [0:MEMORY_DEPTH-1];
+opcode_t              top_operator_reg  [0:MEMORY_DEPTH-1]; 
 
 logic decoder_enable;
 decoder decoder (
@@ -34,26 +36,51 @@ decoder decoder (
     .opcode_out(top_opcode)
 );
 
-logic store_register_enable;
+logic operand_enable;
+logic result_enable;
+logic operator_enable;
 registers registers (
     .clock(clock),
     .reset(reset),
-    .store_enable(store_register_enable),
+    
+    .operand_enable(operand_enable),
+    .result_enable(result_enable),
+    .operator_enable(operator_enable),
+    
     .operand_a_in(top_operand_a),
     .operand_b_in(top_operand_b),
     .result_in(top_result),
+    .operator_in(top_opcode),
+    
     .operand_a_reg(top_operand_a_reg),
     .operand_b_reg(top_operand_b_reg),
-    .result_reg(top_result_reg)
+    .result_reg(top_result_reg),
+    .operator_reg(top_operator_reg)
 );
 
 // -----------------------------------------------------------------------------
+
+
+// Selection
+
+always_comb begin
+    case (top_operator_reg[0])
+        ADD: begin
+        end
+        
+        default: begin
+            top_result = '0;
+        end
+    endcase
+end
+
 
 // state machine for control
 top_state_t top_state = IDLE;
 
 always_ff @(posedge clock) begin
-
+ 
+    
     case (top_state)
     
         IDLE: begin

@@ -29,6 +29,7 @@ logic decoder_enable;
 logic operand_enable;
 logic result_enable;
 logic operator_enable;
+logic push_back_enable;
 
 decoder decoder (
     .clock(clock),
@@ -47,6 +48,7 @@ registers registers (
     .operand_enable(operand_enable),
     .result_enable(result_enable),
     .operator_enable(operator_enable),
+    .push_back_enable(push_back_enable),
     
     .operand_a_in(top_operand_a),
     .operand_b_in(top_operand_b),
@@ -73,9 +75,6 @@ ripple_carry_adder_8b rc_adder (
 
 // @todo: need to add enable to allow specific arithmetic; aka put enable on adder
 // this is because we need to allow addition when it gets to the addition part
-
-// @todo (Gia): registers needs a "push_back" for shifting every register back
-// should be just pattern matching with what is there but for all registers
 
 
 top_state_t top_state;

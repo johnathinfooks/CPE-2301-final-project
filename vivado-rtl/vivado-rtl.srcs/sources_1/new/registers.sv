@@ -14,6 +14,7 @@ module registers
     input  logic                 operand_enable,
     input  logic                 result_enable,
     input  logic                 operator_enable,
+    input  logic                 push_back_enable,
     
     input  logic [OPERAND_W-1:0] operand_a_in,
     input  logic [OPERAND_W-1:0] operand_b_in,
@@ -64,8 +65,20 @@ always_ff @(posedge clock) begin
             end
             operator_reg[0] <= operator_in;
         end
-            
         
+        if (push_back_enable) begin
+            for (int i = 1; i < MEMORY_DEPTH-1; i++) begin
+                operand_a_reg[i] <= operand_a_reg[i-1];
+                operand_b_reg[i] <= operand_b_reg[i-1];
+                result_reg[i]    <= result_reg[i-1];
+                operator_reg[i]  <= operator_reg[i-1];
+            end
+            operand_a_reg[0] <= operand_a_in;
+            operand_b_reg[0] <= operand_b_in;
+            result_reg[0]    <= result_in;
+            operator_reg[0]  <= operator_in;
+        end
+
     end
 end
 

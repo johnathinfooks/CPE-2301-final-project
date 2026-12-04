@@ -13,7 +13,11 @@ module top
     input  logic [15:0] switch,
     input  logic        btn_opcode,            // Opcode Button
     input  logic        enter,            // Enter Button
-    output logic [3:0]  led
+    output logic [3:0]  led,
+    // 7 seg
+    output logic [6:0]  seg,
+    output logic [3:0]  an,
+    output logic        dp
 );
 
 // -----------------------------------------------------------------------------
@@ -104,9 +108,20 @@ calculator calculator (
     .reset(reset),
     .start(enter),
     .instruction_in(top_instruction),
-    .result_out(top_result),
+    .last_result_out(top_result),
     .busy(calculator_busy),
     .done(calculator_done)
+);
+
+// -----------------------------------------------------------------------------
+
+seven_segment_display_controller display_controller (
+    .clock(clock),
+    .reset(reset),
+    .result_in(top_result),
+    .seg(seg),
+    .an(an),
+    .dp(dp)
 );
 
 endmodule

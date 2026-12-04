@@ -17,10 +17,9 @@ package shared_pkg;
         IDLE,
         DECODE,
         STORE_OPERANDS,
-        STORE_OPERATOR,
         EXECUTE,
         STORE_RESULT,
         PUSH_BACK
-    } top_state_t;
+    } controller_state_t;
 
 endpackage

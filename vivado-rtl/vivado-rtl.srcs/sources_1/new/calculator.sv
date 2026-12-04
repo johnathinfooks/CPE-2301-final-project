@@ -1,5 +1,7 @@
 `timescale 1ns / 1ps
 
+import shared_pkg::*;
+
 module calculator
 
 // -----------------------------------------------------------------------------
@@ -13,4 +15,7 @@ module calculator
     output logic                     busy,
     output logic                     done
 );
+
+
+
 endmodule

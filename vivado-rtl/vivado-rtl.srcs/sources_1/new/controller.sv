@@ -14,7 +14,6 @@ module controller
     input opcode_t opcode_in,
     input logic execution_done,
     
-    output logic decoder_enable,
     output logic operand_reg_store_enable,
     output logic operator_reg_store_enable,
     output logic result_reg_store_enable,
@@ -53,7 +52,6 @@ always_comb begin
     next_state = state;
     
     // default initial state
-    decoder_enable           = 1'b0;
     operand_reg_store_enable = 1'b0;
     operator_reg_store_enable = 1'b0;
     result_reg_store_enable  = 1'b0;
@@ -72,13 +70,8 @@ always_comb begin
         IDLE: begin
             busy <= 1'b0;
             if (start) begin
-                next_state <= DECODE;
+                next_state = STORE_OPERANDS;
             end
-        end
-        
-        DECODE: begin
-            decoder_enable = 1'b1;
-            next_state     = STORE_OPERANDS;
         end
         
         STORE_OPERANDS: begin

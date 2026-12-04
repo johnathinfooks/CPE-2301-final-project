@@ -37,46 +37,47 @@ always_ff @(posedge clock) begin
             operand_a_reg[i] <= '0;
             operand_b_reg[i] <= '0;
             result_reg[i]    <= '0;
+            operator_reg[i]  <= NUL;
         end
         
     end
         
     else begin
     
-        if (operand_enable) begin                                 
-            for (int i = 1; i < MEMORY_DEPTH-1; i++) begin
-                operand_a_reg[i] <= operand_a_reg[i-1];             // Operand a
-                operand_b_reg[i] <= operand_b_reg[i-1];             //Operand b
+        if (operand_enable) begin
+            for (int i = 1; i < MEMORY_DEPTH; i++) begin
+                operand_a_reg[i] <= operand_a_reg[i-1];
+                operand_b_reg[i] <= operand_b_reg[i-1];
             end
             operand_a_reg[0] <= operand_a_in;
             operand_b_reg[0] <= operand_b_in;
         end
         
-        if (result_enable) begin                                 // Result Register
-            for (int i = 1; i < MEMORY_DEPTH-1; i++) begin
+        if (result_enable) begin
+            for (int i = 1; i < MEMORY_DEPTH; i++) begin
                 result_reg[i] <= result_reg[i-1];
             end
             result_reg[0] <= result_in;
         end
         
-        if (operator_enable) begin                                 // Operator Register
-            for (int i = 1; i < MEMORY_DEPTH-1; i++) begin
+        if (operator_enable) begin
+            for (int i = 1; i < MEMORY_DEPTH; i++) begin
                 operator_reg[i] <= operator_reg[i-1];
             end
             operator_reg[0] <= operator_in;
         end
         
         if (push_back_enable) begin
-            for (int i = 1; i < MEMORY_DEPTH-1; i++) begin
+            for (int i = 1; i < MEMORY_DEPTH; i++) begin
                 operand_a_reg[i] <= operand_a_reg[i-1];
                 operand_b_reg[i] <= operand_b_reg[i-1];
                 result_reg[i]    <= result_reg[i-1];
                 operator_reg[i]  <= operator_reg[i-1];
             end
-            operand_a_reg[0] <= operand_a_in;
-            operand_b_reg[0] <= operand_b_in;
-            result_reg[0]    <= result_in;
-            operator_reg[0]  <= operator_in;
+            operand_a_reg[0] <= '0;
+            operand_b_reg[0] <= '0;
+            result_reg[0]    <= '0;
+            operator_reg[0]  <= NUL;
         end
 
     end

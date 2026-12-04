@@ -18,15 +18,6 @@ module top
 
 // -----------------------------------------------------------------------------
 
-logic [INSTRUCTION_W-1:0] top_instruction;
-
-always_comb begin
-    top_instruction[19:12] = switch[15:8];
-    top_instruction[11:4] = switch[7:0];
-end
-
-// -----------------------------------------------------------------------------
-
 opcode_t top_opcode_selection = NUL;
 
     logic btn_opcode_prev = 1'b0;
@@ -36,6 +27,7 @@ opcode_t top_opcode_selection = NUL;
         btn_opcode_prev <= btn_opcode;
     end
 
+// when pressed, only cycle once
 assign btn_opcode_pressed = btn_opcode & ~btn_opcode_prev;
 
 always_ff @(posedge clock) begin
@@ -48,8 +40,7 @@ always_ff @(posedge clock) begin
         led[3] <= 1'b0;
     end
     
-    
-    
+
     else if (btn_opcode_pressed) begin
     
         case(top_opcode_selection)
@@ -90,8 +81,32 @@ always_ff @(posedge clock) begin
             default: top_opcode_selection <= NUL;
 
          endcase
-     
      end
-end 
+end
+
+// -----------------------------------------------------------------------------
+
+logic [INSTRUCTION_W-1:0] top_instruction;
+
+always_comb begin
+    top_instruction[19:12] = switch[15:8];
+    top_instruction[11:4]  = switch[7:0];
+    top_instruction[3:0]   = top_opcode_selection;
+end
+
+// -----------------------------------------------------------------------------
+
+logic [OPERAND_W-1:0] top_result;
+logic                 calculator_busy;
+logic                 calculator_done;
+calculator calculator (
+    .clock(clock),
+    .reset(reset),
+    .start(enter),
+    .instruction_in(top_instruction),
+    .result_out(top_result),
+    .busy(calculator_busy),
+    .done(calculator_done)
+);
 
 endmodule

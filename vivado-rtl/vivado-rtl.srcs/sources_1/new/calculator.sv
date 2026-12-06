@@ -94,27 +94,4 @@ ripple_carry_adder_8b rc_adder (
 
 // -----------------------------------------------------------------------------
 
-always_ff @(posedge clock) begin
-    if (reset) begin
-        execution_done <= 1'b0;
-        sub_mul_result <= '0;
-    end
-    else begin
-        // Registered operations finish on the enabled clock edge.
-        execution_done <= add_enable | sub_enable | mul_enable;
-
-        if (sub_enable)
-            sub_mul_result <= operand_a_reg[0] - operand_b_reg[0];
-        else if (mul_enable)
-            sub_mul_result <= operand_a_reg[0] * operand_b_reg[0];
-    end
-end
-
-assign execution_result = (operator_reg[0] == ADD)
-                        ? add_result
-                        : sub_mul_result;
-
-assign opcode_in       = opcode_t'(instruction_in[3:0]);
-assign last_result_out = result_reg[1];
-
 endmodule

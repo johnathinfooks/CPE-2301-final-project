@@ -29,10 +29,15 @@ logic [OPERAND_W-1:0] result_reg    [0:MEMORY_DEPTH-1];
 opcode_t              operator_reg  [0:MEMORY_DEPTH-1];
 
 opcode_t opcode_in;
-
-logic [OPERAND_W-1:0] add_result;
-logic [OPERAND_W-1:0] sub_mul_result;
+logic [OPERAND_W-1:0] operand_a_in;
+logic [OPERAND_W-1:0] operand_b_in;
 logic [OPERAND_W-1:0] execution_result;
+
+assign opcode_in = opcode_t'(instruction_in[3:0]);
+assign operand_a_in = instruction_in[19:12];
+assign operand_b_in = instruction_in[11:4];
+assign last_result_out = result_reg[1];
+
 
 // -----------------------------------------------------------------------------
 
@@ -67,8 +72,8 @@ registers registers (
     .operator_enable(operator_reg_store_enable),
     .push_back_enable(reg_push_back_enable),
 
-    .operand_a_in(instruction_in[19:12]),
-    .operand_b_in(instruction_in[11:4]),
+    .operand_a_in(operand_a_in),
+    .operand_b_in(operand_b_in),
     .result_in(execution_result),
     .operator_in(opcode_in),
 
@@ -88,10 +93,20 @@ ripple_carry_adder_8b rc_adder (
     .operand_a(operand_a_reg[0]),
     .operand_b(operand_b_reg[0]),
     .carry_in(1'b0),
-    .sum(add_result),
+    .sum(execution_result),
     .carry_out()
 );
 
 // -----------------------------------------------------------------------------
+
+always_ff @(posedge clock) begin
+    if (reset) begin
+        execution_done  <= 1'b0;
+        last_result_out <= '0;
+    end
+    else begin
+        execution_done <= add_enable;
+    end
+end
 
 endmodule

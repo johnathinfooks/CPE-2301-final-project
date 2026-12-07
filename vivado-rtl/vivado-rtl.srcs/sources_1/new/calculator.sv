@@ -21,6 +21,7 @@ logic reg_push_back_enable;
 logic add_enable;
 logic sub_enable;
 logic mul_enable;
+logic mul_done;
 logic execution_done;
 
 logic [OPERAND_W-1:0] operand_a_reg [0:MEMORY_DEPTH-1];
@@ -31,6 +32,9 @@ opcode_t              operator_reg  [0:MEMORY_DEPTH-1];
 opcode_t opcode_in;
 logic [OPERAND_W-1:0] operand_a_in;
 logic [OPERAND_W-1:0] operand_b_in;
+logic [OPERAND_W-1:0] add_result;
+logic [OPERAND_W-1:0] sub_result;
+logic [2*OPERAND_W-1:0] mul_result;
 logic [OPERAND_W-1:0] execution_result;
 
 assign opcode_in = opcode_t'(instruction_in[3:0]);
@@ -92,7 +96,7 @@ ripple_carry_adder_8b rc_adder (
     .operand_a(operand_a_reg[0]),
     .operand_b(operand_b_reg[0]),
     .carry_in(1'b0),
-    .sum(execution_result),
+    .sum(add_result),
     .carry_out()
 );
 // -----------------------------------------------------------------------------
@@ -103,8 +107,7 @@ subtractor_8b subtractor (
     .enable(sub_enable),
     .operand_a(operand_a_reg[0]),
     .operand_b(operand_b_reg[0]),
-    .carry_in(1'b1),
-    .difference(execution_result),
+    .difference(sub_result),
     .carry_out()
 );
 // -----------------------------------------------------------------------------
@@ -115,18 +118,27 @@ multiplier multiplier (
     .enable(mul_enable),
     .operand_a(operand_a_reg[0]),
     .operand_b(operand_b_reg[0]),
-    .product(execution_result),
+    .product(mul_result),
     .done(mul_done)
 );
 
 // -----------------------------------------------------------------------------
+
+always_comb begin
+    case (operator_reg[0])
+        ADD: execution_result = add_result;
+        SUB: execution_result = sub_result;
+        MUL: execution_result = mul_result[OPERAND_W-1:0];
+        default: execution_result = '0;
+    endcase
+end
 
 always_ff @(posedge clock) begin
     if (reset) begin
         execution_done  <= 1'b0;
     end
     else begin
-        execution_done <= add_enable || mul_enable || sub_enable;
+        execution_done <= add_enable || sub_enable || mul_done;
     end
 end
 // -----------------------------------------------------------------------------

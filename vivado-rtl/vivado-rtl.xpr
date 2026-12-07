@@ -4,7 +4,7 @@
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.                   -->
 <!-- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.   -->
 
-<Project Product="Vivado" Version="7" Minor="73" Path="C:/Users/neela/CPE 2300/CPE-2301-final-project/vivado-rtl/vivado-rtl.xpr">
+<Project Product="Vivado" Version="7" Minor="73" Path="C:/Users/jfook/cpe-2301-final-project/vivado-rtl/vivado-rtl.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="281bc87fdba14ead9920f1b5d82fb315"/>

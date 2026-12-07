@@ -122,7 +122,6 @@ shift_register shift_register (
 always_ff @(posedge clock) begin
     if (reset) begin
         execution_done  <= 1'b0;
-        last_result_out <= '0;
     end
     else begin
         execution_done <= add_enable;

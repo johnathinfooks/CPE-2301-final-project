@@ -68,7 +68,7 @@ always_comb begin
     case (state)
     
         IDLE: begin
-            busy <= 1'b0;
+            busy = 1'b0;
             if (start) begin
                 next_state = STORE_OPERANDS;
             end

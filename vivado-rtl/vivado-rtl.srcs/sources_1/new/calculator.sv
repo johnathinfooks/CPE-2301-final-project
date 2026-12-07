@@ -7,7 +7,7 @@ module calculator (
     input  logic                     reset,
     input  logic                     start,
     input  logic [INSTRUCTION_W-1:0] instruction_in,
-    output logic [OPERAND_W-1:0]     last_result_out,
+    output logic [OPERAND_W-1:0]     result_reg_out [0:MEMORY_DEPTH-1],
     output logic                     busy,
     output logic                     done
 );
@@ -40,7 +40,7 @@ logic [OPERAND_W-1:0] execution_result;
 assign opcode_in = opcode_t'(instruction_in[3:0]);
 assign operand_a_in = instruction_in[19:12];
 assign operand_b_in = instruction_in[11:4];
-assign last_result_out = result_reg[1];
+assign result_reg_out = result_reg;
 
 // -----------------------------------------------------------------------------
 

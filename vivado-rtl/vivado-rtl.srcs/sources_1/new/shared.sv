@@ -5,6 +5,7 @@ package shared_pkg;
     localparam int unsigned INSTRUCTION_W = 20;
     localparam int unsigned MEMORY_DEPTH = 8;
     localparam int unsigned CLOCK_PERIOD = 10; // 10 ns
+    localparam int unsigned DEBOUNCE_PERIOD = 30_000_000;
 
     typedef enum logic [3:0] {
         NUL = 4'b0000,
@@ -21,5 +22,13 @@ package shared_pkg;
         STORE_RESULT,
         PUSH_BACK
     } controller_state_t;
+    
+    typedef enum logic [2:0] {
+        ZERO = 3'b000,
+        ONE,
+        TWO,
+        THREE,
+        FOUR
+    } operand_register_depth_t;
 
 endpackage

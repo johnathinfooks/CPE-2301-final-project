@@ -6,67 +6,53 @@ module registers
 
 // -----------------------------------------------------------------------------
 
-// ports
 (
     input logic clock,
     input logic reset,
-    
-    input  logic                 operand_enable,
-    input  logic                 result_enable,
-    input  logic                 operator_enable,
-    input  logic                 push_back_enable,
-    
-    input  logic [OPERAND_W-1:0] operand_a_in,
-    input  logic [OPERAND_W-1:0] operand_b_in,
-    input  logic [OPERAND_W-1:0] result_in,
-    input  opcode_t              operator_in,
-    
+
+    input logic operand_enable,
+    input logic result_enable,
+    input logic operator_enable,
+    input logic push_back_enable,
+
+    input logic [OPERAND_W-1:0] operand_a_in,
+    input logic [OPERAND_W-1:0] operand_b_in,
+    input logic [OPERAND_W-1:0] result_in,
+    input opcode_t            operator_in,
+
     output logic [OPERAND_W-1:0] operand_a_reg [0:MEMORY_DEPTH-1],
     output logic [OPERAND_W-1:0] operand_b_reg [0:MEMORY_DEPTH-1],
     output logic [OPERAND_W-1:0] result_reg    [0:MEMORY_DEPTH-1],
-    output opcode_t              operator_reg  [0:MEMORY_DEPTH-1]
+    output opcode_t             operator_reg  [0:MEMORY_DEPTH-1]
 );
 
 // -----------------------------------------------------------------------------
 
 always_ff @(posedge clock) begin
-
     if (reset) begin
-    
         for (int i = 0; i < MEMORY_DEPTH; i++) begin
             operand_a_reg[i] <= '0;
             operand_b_reg[i] <= '0;
             result_reg[i]    <= '0;
             operator_reg[i]  <= NUL;
         end
-        
     end
-        
     else begin
-    
+        // Store the current instruction without shifting history.
         if (operand_enable) begin
-            for (int i = 1; i < MEMORY_DEPTH; i++) begin
-                operand_a_reg[i] <= operand_a_reg[i-1];
-                operand_b_reg[i] <= operand_b_reg[i-1];
-            end
             operand_a_reg[0] <= operand_a_in;
             operand_b_reg[0] <= operand_b_in;
         end
-        
+
         if (result_enable) begin
-            for (int i = 1; i < MEMORY_DEPTH; i++) begin
-                result_reg[i] <= result_reg[i-1];
-            end
             result_reg[0] <= result_in;
         end
-        
+
         if (operator_enable) begin
-            for (int i = 1; i < MEMORY_DEPTH; i++) begin
-                operator_reg[i] <= operator_reg[i-1];
-            end
             operator_reg[0] <= operator_in;
         end
-        
+
+        // Shift the completed instruction into history exactly once.
         if (push_back_enable) begin
             for (int i = 1; i < MEMORY_DEPTH; i++) begin
                 operand_a_reg[i] <= operand_a_reg[i-1];
@@ -74,12 +60,12 @@ always_ff @(posedge clock) begin
                 result_reg[i]    <= result_reg[i-1];
                 operator_reg[i]  <= operator_reg[i-1];
             end
+
             operand_a_reg[0] <= '0;
             operand_b_reg[0] <= '0;
             result_reg[0]    <= '0;
             operator_reg[0]  <= NUL;
         end
-
     end
 end
 

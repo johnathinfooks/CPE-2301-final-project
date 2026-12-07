@@ -38,7 +38,6 @@ assign operand_a_in = instruction_in[19:12];
 assign operand_b_in = instruction_in[11:4];
 assign last_result_out = result_reg[1];
 
-
 // -----------------------------------------------------------------------------
 
 controller controller (
@@ -99,22 +98,25 @@ ripple_carry_adder_8b rc_adder (
 // -----------------------------------------------------------------------------
 
 subtractor_8b subtractor (
-
+    .clock(clock),
+    .reset(reset),
+    .enable(sub_enable),
+    .operand_a(operand_a_reg[0]),
+    .operand_b(operand_b_reg[0]),
+    .carry_in(1'b1),
+    .difference(execution_result),
+    .carry_out()
 );
 // -----------------------------------------------------------------------------
 
 multiplier multiplier (
-
-);
-// -----------------------------------------------------------------------------
-
-accumulator accumulator (
-
-);
-// -----------------------------------------------------------------------------
-
-shift_register shift_register (
-
+    .clock(clock),
+    .reset(reset),
+    .enable(mul_enable),
+    .operand_a(operand_a_reg[0]),
+    .operand_b(operand_b_reg[0]),
+    .product(execution_result),
+    .done(mul_done)
 );
 
 // -----------------------------------------------------------------------------
@@ -124,7 +126,7 @@ always_ff @(posedge clock) begin
         execution_done  <= 1'b0;
     end
     else begin
-        execution_done <= add_enable;
+        execution_done <= add_enable || mul_enable || sub_enable;
     end
 end
 // -----------------------------------------------------------------------------

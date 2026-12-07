@@ -99,6 +99,7 @@ ripple_carry_adder_8b rc_adder (
 
 // -----------------------------------------------------------------------------
 
+<<<<<<< Updated upstream
 always_ff @(posedge clock) begin
     if (reset) begin
         execution_done  <= 1'b0;
@@ -109,4 +110,24 @@ always_ff @(posedge clock) begin
     end
 end
 
+=======
+subtractor_8b subtractor (
+
+);
+// -----------------------------------------------------------------------------
+
+multiplier multiplier (
+
+);
+// -----------------------------------------------------------------------------
+
+accumulator accumulator (
+
+);
+// -----------------------------------------------------------------------------
+
+shift_register shift_register (
+
+);
+>>>>>>> Stashed changes
 endmodule

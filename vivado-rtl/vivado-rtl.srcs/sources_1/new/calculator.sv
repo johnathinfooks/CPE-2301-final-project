@@ -96,21 +96,8 @@ ripple_carry_adder_8b rc_adder (
     .sum(execution_result),
     .carry_out()
 );
-
 // -----------------------------------------------------------------------------
 
-<<<<<<< Updated upstream
-always_ff @(posedge clock) begin
-    if (reset) begin
-        execution_done  <= 1'b0;
-        last_result_out <= '0;
-    end
-    else begin
-        execution_done <= add_enable;
-    end
-end
-
-=======
 subtractor_8b subtractor (
 
 );
@@ -129,5 +116,18 @@ accumulator accumulator (
 shift_register shift_register (
 
 );
->>>>>>> Stashed changes
+
+// -----------------------------------------------------------------------------
+
+always_ff @(posedge clock) begin
+    if (reset) begin
+        execution_done  <= 1'b0;
+        last_result_out <= '0;
+    end
+    else begin
+        execution_done <= add_enable;
+    end
+end
+// -----------------------------------------------------------------------------
+    
 endmodule
